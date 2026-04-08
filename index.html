@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiss Gardens | Fine Dining Excellence</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-bright: #F9F295;
+            --black: #0a0a0a;
+            --charcoal: #1a1a1a;
+            --white: #ffffff;
+            --glass: rgba(20, 20, 20, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --body-bg: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.85)), url('https://images.unsplash.com/photo-1560624052-449f5ddf0c31?auto=format&fit=crop&w=1920&q=80');
+        }
+
+        [data-theme="light"] {
+            --black: #f8f9fa;
+            --charcoal: #ffffff;
+            --white: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --body-bg: none;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--black);
+            background-image: var(--body-bg);
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        .chef-loader {
+            text-align: center;
+        }
+
+        .plate-loader {
+            width: 150px;
+            height: 150px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+        }
+
+        .vapour-line {
+            stroke: var(--gold);
+            stroke-width: 6;
+            stroke-linecap: round;
+            fill: none;
+            opacity: 0;
+            animation: vapourRise 2s infinite ease-out;
+        }
+
+        .vl-1 { animation-delay: 0s; }
+        .vl-2 { animation-delay: 0.6s; }
+        .vl-3 { animation-delay: 1.2s; }
+
+        @keyframes vapourRise {
+            0% { transform: translateY(20px); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-40px); opacity: 0; }
+        }
+
+        .plate-body {
+            stroke: var(--gold);
+            stroke-width: 8;
+            fill: var(--glass);
+        }
+
+        .food-doodle {
+            stroke: var(--gold);
+            stroke-width: 10;
+            stroke-linecap: round;
+            fill: none;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            backdrop-filter: blur(25px) saturate(180%);
+            border-bottom: 1px solid transparent;
+        }
+
+        nav.scrolled {
+            background: var(--glass);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-container {
+            position: relative;
+        }
+
+        .menu-trigger {
+            color: var(--gold);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .menu-trigger:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+        }
+
+        .menu-trigger:active {
+            transform: scale(0.96);
+            transition: transform 0.1s ease;
+        }
+
+        .nav-links {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: var(--glass);
+            backdrop-filter: blur(30px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            min-width: 200px;
+            border-radius: 18px;
+            display: none;
+            flex-direction: column;
+            list-style: none;
+            padding: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 1001;
+        }
+
+        .nav-links.active {
+            display: flex;
+            animation: fadeInDown 0.4s ease forwards;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 30px;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            padding-left: 35px;
+        }
+
+        .nav-links a:active {
+            transform: scale(0.96);
+            transition: transform 0.1s ease;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            transform: scale(1.1);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin: 10px;
+            transition: var(--transition);
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            transition: transform 0.1s ease;
+        }
+
+        /* About Section */
+        section {
+            padding: 100px 10%;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s all ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--gold);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--white);
+            opacity: 0.8;
+        }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .menu-card:active {
+            transform: scale(0.98);
+            transition: transform 0.1s ease;
+        }
+
+        .menu-card h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 300px;
+            overflow: hidden;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            filter: brightness(0.6) grayscale(40%);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: brightness(1) grayscale(0%);
+        }
+
+        .gallery-item {
+            position: relative;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 50%);
+            z-index: 1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-overlay-text {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-overlay-text span {
+            color: var(--gold);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            padding: 50px 30px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .stat-item h2 {
+            font-size: 3rem;
+            color: var(--gold);
+        }
+
+        /* Reservation Form */
+        .reservation-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            border-radius: 14px;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 10%;
+            background: #050505;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            font-size: 0.8rem;
+            opacity: 0.5;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .stats-container { grid-template-columns: 1fr; gap: 30px; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="chef-loader">
+            <svg class="plate-loader" viewBox="0 0 512 512">
+                <!-- Vapour lines -->
+                <path class="vapour-line vl-1" d="M200 220 Q 180 170 200 120" />
+                <path class="vapour-line vl-2" d="M256 200 Q 276 150 256 100" />
+                <path class="vapour-line vl-3" d="M312 220 Q 332 170 312 120" />
+                <!-- Plate -->
+                <ellipse class="plate-body" cx="256" cy="320" rx="160" ry="40" />
+                <!-- Food Doodle -->
+                <path class="food-doodle" d="M210 315 c10-10 30-10 40 0 s30 10 40 0" />
+            </svg>
+            <p style="color: var(--gold); margin-top: 20px; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase;">Swiss Gardens</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">Swiss Gardens</a>
+        <div class="nav-actions">
+            <div class="nav-container">
+                <div class="menu-trigger" id="menu-trigger">
+                    <i class="fas fa-bars"></i> Menu
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="#reservation">Reservations</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="theme-toggle" id="theme-switch">
+                <i class="fas fa-moon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-overlay" id="hero-overlay"></div>
+        <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=80')"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1920&q=80')"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80')"></div>
+        
+        <div class="hero-content">
+            <h1 class="reveal">The Art of Pure Perfection</h1>
+            <p class="reveal" style="margin-bottom: 30px; letter-spacing: 2px;">Experience Swiss hospitality fused with modern culinary innovation.</p>
+            <div class="reveal">
+                <a href="#menu" class="btn btn-gold">View Menu</a>
+                <a href="https://wa.me/15550008888?text=Hello%20Swiss%20Gardens!%20I'd%20like%20to%20inquire%20about%20a%20table%20reservation." target="_blank" class="btn">Book a Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title reveal">Our Legacy</h2>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>Nestled in the heart of the city, Swiss Gardens represents the pinnacle of international fine dining. Founded on the principles of precision and elegance, we bring the serenity of alpine aesthetics to your table.</p>
+                <p>Every dish is a masterpiece, crafted with locally sourced ingredients and a commitment to culinary excellence that has earned us global acclaim.</p>
+                <a href="gallery.html" class="btn">Explore Atmosphere</a>
+            </div>
+            <div class="about-image reveal">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="Interior" style="width: 100%; border-radius: 5px; border: 1px solid var(--gold);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="section-title reveal">The Selection</h2>
+        <div class="menu-grid">
+            <!-- Starters -->
+            <div class="menu-card reveal">
+                <span class="price">45</span>
+                <h3>Truffle Infused Carpaccio</h3>
+                <p>Paper-thin beef fillet, shaved black truffle, aged parmesan, and micro-greens.</p>
+            </div>
+            <div class="menu-card reveal">
+                <span class="price">38</span>
+                <h3>Golden Lobster Bisque</h3>
+                <p>Creamy Atlantic lobster reduction served with edible gold leaf garnish.</p>
+            </div>
+            <!-- Main -->
+            <div class="menu-card reveal">
+                <span class="price">85</span>
+                <h3>Wagyu Reserve Fillet</h3>
+                <p>Grade A5 Wagyu, roasted bone marrow, and red wine reduction.</p>
+            </div>
+            <div class="menu-card reveal">
+                <span class="price">62</span>
+                <h3>Saffron Seabass</h3>
+                <p>Pan-seared Chilean seabass over a bed of saffron risotto.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <h2 class="section-title reveal">The Experience</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80" alt="Food">
+                <div class="gallery-overlay-text"><span>Culinary Art</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=600&q=80" alt="Interior">
+                <div class="gallery-overlay-text"><span>The Grand Hall</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Dish">
+                <div class="gallery-overlay-text"><span>Signature Series</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=600&q=80" alt="Wine">
+                <div class="gallery-overlay-text"><span>Vintage Cellar</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" alt="Event">
+                <div class="gallery-overlay-text"><span>Private Events</span></div>
+            </div>
+            <div class="gallery-item reveal">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80" alt="Cocktail">
+                <div class="gallery-overlay-text"><span>Mixology Lounge</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats">
+        <div class="stats-grid">
+            <div class="stat-card reveal">
+                <h2 class="counter" data-target="15000">0</h2>
+                <p>Happy Guests</p>
+            </div>
+            <div class="stat-card reveal">
+                <h2 class="counter" data-target="45">0</h2>
+                <p>Master Chefs</p>
+            </div>
+            <div class="stat-card reveal">
+                <h2 class="counter" data-target="12">0</h2>
+                <p>Michelin Mentions</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation">
+        <h2 class="section-title reveal">Secure Your Table</h2>
+        <div class="reservation-form reveal">
+            <form id="booking-form">
+                <div class="form-group">
+                    <input type="text" id="res-name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <input type="date" id="res-date" required>
+                    <input type="time" id="res-time" required>
+                </div>
+                <div class="form-group">
+                    <select id="res-guests" required>
+                        <option value="" disabled selected>Number of Guests</option>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="4">4 People</option>
+                        <option value="6">6+ People</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea id="res-notes" rows="4" placeholder="Special Requests"></textarea>
+                </div>
+                <button type="submit" class="btn btn-gold" style="width: 100%; margin: 0;">Confirm Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="about-grid">
+            <div class="reveal">
+                <h2 class="serif" style="color: var(--gold); margin-bottom: 20px;">Contact Us</h2>
+                <p>Mariam Road, Tamale Ghana</p>
+                <p>Opposite Community Water and Sanitation</p>
+                <p>Phone: +1 (555) 000-8888</p>
+                <p>Email: concierge@swissgardens.com</p>
+            </div>
+            <div class="reveal" style="height: 300px; background: var(--charcoal); border: 1px solid var(--gold); border-radius: 5px; overflow: hidden;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.573428312061!2d-0.8517540241031268!3d9.410196890667687!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xf3510e303426217%3A0x6b16262f2752179b!2sMariam%20Rd%2C%20Tamale!5e0!3m2!1sen!2sgh!4v1712365842000!5m2!1sen!2sgh" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="copyright">Designed by Shareef Technologies</p>
+        <p class="copyright" style="margin-top: 10px;">&copy; 2026 Swiss Gardens Fine Dining. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 2000);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const overlay = document.getElementById('hero-overlay');
+            
+            // Navbar shadow
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            // Darken background on scroll
+            const scrollPercent = window.scrollY / window.innerHeight;
+            if (overlay) {
+                overlay.style.backgroundColor = `rgba(0, 0, 0, ${Math.min(0.9, 0.4 + scrollPercent)})`;
+            }
+        });
+
+        // Dropdown Menu Toggle
+        const menuTrigger = document.getElementById('menu-trigger');
+        const navLinks = document.getElementById('nav-links');
+
+        menuTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navLinks.classList.toggle('active');
+        });
+
+        document.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+
+        // Hero Slideshow
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 5000);
+
+        // Reveal Animations on Scroll
+        const observerOptions = {
+            threshold: 0.9
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.classList.contains('stats-grid')) animateCounters();
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Stats Counter
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / 100;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 20);
+                } else {
+                    counter.innerText = target + "+";
+                }
+            });
+        }
+
+        // Theme Toggle
+        const themeSwitch = document.getElementById('theme-switch');
+        const html = document.documentElement;
+        themeSwitch.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            themeSwitch.innerHTML = newTheme === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        });
+
+        // Reservation Management System
+        const bookingForm = document.getElementById('booking-form');
+        
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const reservation = {
+                    id: Date.now(),
+                    name: document.getElementById('res-name').value,
+                    date: document.getElementById('res-date').value,
+                    time: document.getElementById('res-time').value,
+                    guests: document.getElementById('res-guests').value,
+                    notes: document.getElementById('res-notes').value,
+                    timestamp: new Date().toLocaleString()
+                };
+
+                const existingReservations = JSON.parse(localStorage.getItem('swiss_gardens_reservations') || '[]');
+                existingReservations.push(reservation);
+                localStorage.setItem('swiss_gardens_reservations', JSON.stringify(existingReservations));
+
+                // WhatsApp Integration
+                const message = `*New Table Reservation*\n\n` +
+                                `*Name:* ${reservation.name}\n` +
+                                `*Date:* ${reservation.date}\n` +
+                                `*Time:* ${reservation.time}\n` +
+                                `*Guests:* ${reservation.guests}\n` +
+                                `*Notes:* ${reservation.notes || 'None'}`;
+                
+                const whatsappUrl = `https://wa.me/15550008888?text=${encodeURIComponent(message)}`;
+                
+                window.open(whatsappUrl, '_blank');
+                bookingForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>

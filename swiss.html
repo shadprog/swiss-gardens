@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiss Gardens</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0a0a0a;
+  color:#fff;
+  overflow-x:hidden;
+  transition:0.4s;
+}
+body.light{background:#f5f5f5;color:#111}
+
+/* Loader */
+#loader{
+  position:fixed;inset:0;background:#000;display:flex;justify-content:center;align-items:center;z-index:9999;flex-direction:column;
+}
+.plate{
+  width:100px;height:100px;border:4px solid gold;border-radius:50%;position:relative;animation:spin 2s linear infinite;
+}
+.plate::after{
+  content:'';width:30px;height:30px;background:gold;border-radius:50%;position:absolute;top:35px;left:35px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Navbar */
+nav{
+  position:fixed;width:100%;padding:20px 40px;display:flex;justify-content:space-between;align-items:center;z-index:1000;
+  backdrop-filter:blur(20px);
+}
+nav h2{font-family:'Playfair Display',serif;color:gold}
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul li{position:relative}
+nav ul li ul{
+  position:absolute;top:35px;background:#111;padding:10px;border-radius:10px;display:none;
+}
+nav ul li:hover ul{display:block}
+nav a{text-decoration:none;color:inherit;transition:.3s}
+nav a:hover{color:gold}
+.toggle{cursor:pointer;border:1px solid gold;padding:5px 10px;border-radius:10px}
+
+/* Hero */
+.hero{
+  height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0') center/cover no-repeat;
+}
+.hero h1{font-size:70px;font-family:'Playfair Display'}
+.hero p{margin-top:10px;opacity:.8}
+.btn{
+  margin-top:20px;padding:12px 25px;border:1px solid gold;cursor:pointer;transition:.3s;
+}
+.btn:hover{background:gold;color:#000}
+
+section{padding:100px 40px}
+
+/* Glass cards */
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;
+}
+.card{
+  padding:25px;border-radius:20px;background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);
+  transition:.4s;transform:translateY(20px);opacity:0;
+}
+.card:hover{transform:translateY(-5px) scale(1.02)}
+
+/* Gallery */
+.gallery{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;
+}
+.gallery img{
+  width:100%;height:250px;object-fit:cover;border-radius:15px;transition:.4s;
+}
+.gallery img:hover{transform:scale(1.05)}
+
+/* Reviews */
+.reviews{
+  overflow:hidden;white-space:nowrap;
+}
+.review-track{
+  display:inline-block;animation:scroll 20s linear infinite;
+}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.review{display:inline-block;width:300px;margin:10px}
+
+/* Form */
+form input,form button{
+  width:100%;padding:12px;margin-top:10px;border:none;border-radius:10px;
+}
+form input{background:rgba(255,255,255,0.1);color:#fff}
+form button{background:gold;color:#000;cursor:pointer}
+
+footer{text-align:center;padding:40px}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+  <div class="plate"></div>
+  <p style="margin-top:15px">Preparing Swiss Gardens...</p>
+</div>
+
+<nav>
+  <h2>Swiss Gardens</h2>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li>
+      <a href="#menu">Menu</a>
+      <ul>
+        <li><a href="#">Starters</a></li>
+        <li><a href="#">Main</a></li>
+        <li><a href="#">Desserts</a></li>
+      </ul>
+    </li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="toggle">Mode</div>
+</nav>
+
+<div class="hero">
+  <div>
+    <h1>Swiss Gardens</h1>
+    <p>Where Luxury Meets Taste</p>
+    <div class="btn">Reserve a Table</div>
+  </div>
+</div>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p style="max-width:600px;margin-top:10px">Swiss Gardens delivers a refined dining experience blending elegance, ambiance, and world-class cuisine.</p>
+</section>
+
+<section id="menu">
+  <h2>Menu</h2>
+  <div class="cards">
+    <div class="card">Premium Steak - $40</div>
+    <div class="card">Seafood Pasta - $35</div>
+    <div class="card">Luxury Dessert - $20</div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1555992336-03a23c6f6c9f">
+    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+  </div>
+</section>
+
+<section>
+  <h2>Reviews</h2>
+  <div class="reviews">
+    <div class="review-track">
+      <div class="card review">Outstanding experience</div>
+      <div class="card review">Best restaurant ever</div>
+      <div class="card review">Highly recommend</div>
+      <div class="card review">Five star service</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Reserve</h2>
+  <form>
+    <input placeholder="Name">
+    <input placeholder="Date">
+    <input placeholder="Time">
+    <input placeholder="Guests">
+    <button>Book Now</button>
+  </form>
+</section>
+
+<footer>
+  <p>Designed by Shareef Technologies</p>
+</footer>
+
+<script>
+window.onload=()=>{
+  gsap.to('#loader',{opacity:0,duration:1,onComplete:()=>{document.getElementById('loader').style.display='none'}})
+}
+
+// toggle
+const toggle=document.querySelector('.toggle');
+toggle.onclick=()=>document.body.classList.toggle('light');
+
+// animations
+const cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+  cards.forEach(card=>{
+    const top=card.getBoundingClientRect().top;
+    if(top<window.innerHeight-50){
+      card.style.opacity=1;
+      card.style.transform='translateY(0)';
+    }
+  })
+})
+</script>
+
+</body>
+</html>
